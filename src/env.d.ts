@@ -3,6 +3,7 @@
 
 interface Env {
     DB: D1Database;
+    API?: Fetcher;
     SESSIONS_KV: KVNamespace;
     RECOVERY_CODES_KV: KVNamespace;
     PASSWORD_RESET_KV: KVNamespace;
@@ -70,4 +71,8 @@ interface KVNamespace {
 
 interface Queue {
     send(message: unknown): Promise<void>;
+}
+
+interface Fetcher {
+    fetch(input: RequestInfo | URL, init?: RequestInit): Promise<Response>;
 }
