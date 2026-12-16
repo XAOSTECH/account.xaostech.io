@@ -5,8 +5,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview",
-    "deploy": "npm run build && wrangler deploy --env production"
+    "preview": "astro preview"
   },
   "dependencies": {
     "astro": "latest",
@@ -17,6 +16,7 @@
   "devDependencies": {
     "wrangler": "latest",
     "typescript": "latest",
-    "@types/node": "latest"
+    "@types/node": "latest",
+    "cf": "latest"
   }
 }
