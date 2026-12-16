@@ -18,6 +18,7 @@ let privacySettings = {
   profile_visibility: 'public',
   allow_friend_requests: true,
   show_online_status: true,
+  blog_profile_visibility: 'public',
 };
 
 const settingsRes = await apiTry<{ settings: Record<string, any> | null }>(
@@ -162,6 +163,44 @@ const activeTab = Astro.url.searchParams.get('tab') || 'about';
             <option value="friends" selected={privacySettings.profile_visibility === 'friends'}>👥 Friends Only</option>
             <option value="private" selected={privacySettings.profile_visibility === 'private'}>🔒 Private - Only Me</option>
           </select>
+        </div>
+
+        <h4 style="margin: 2rem 0 1rem; color: var(--primary);">Blog Author Profile</h4>
+        <p class="hint" style="margin-bottom: 1rem;">Control the public profile at <code>/u/{user.username}</code>. Email is never included unless explicitly enabled.</p>
+
+        <div class="form-group">
+          <label for="blog_profile_visibility">Who can view your blog author profile?</label>
+          <select id="blog_profile_visibility" name="blog_profile_visibility">
+            <option value="public" selected={privacySettings.blog_profile_visibility === 'public'}>🌍 Public - Anyone</option>
+            <option value="friends" selected={privacySettings.blog_profile_visibility === 'friends'}>👥 Friends Only</option>
+            <option value="private" selected={privacySettings.blog_profile_visibility === 'private'}>🔒 Private - Only Me</option>
+          </select>
+        </div>
+
+        <div class="privacy-toggles">
+          <label class="toggle-row">
+            <input type="checkbox" name="blog_show_posts" checked={privacySettings.blog_show_posts} />
+            <span class="toggle-label">
+              <strong>📝 Published Posts</strong>
+              <small>List your published posts on your author profile</small>
+            </span>
+          </label>
+
+          <label class="toggle-row">
+            <input type="checkbox" name="blog_show_location" checked={privacySettings.blog_show_location} />
+            <span class="toggle-label">
+              <strong>📍 Location</strong>
+              <small>Display your profile location</small>
+            </span>
+          </label>
+
+          <label class="toggle-row">
+            <input type="checkbox" name="blog_show_email" checked={privacySettings.blog_show_email} />
+            <span class="toggle-label">
+              <strong>✉️ Email Address</strong>
+              <small>Share email on the public author profile</small>
+            </span>
+          </label>
         </div>
         
         <h4 style="margin: 2rem 0 1rem; color: var(--primary);">Timeline Sections</h4>
@@ -638,7 +677,11 @@ const activeTab = Astro.url.searchParams.get('tab') || 'about';
       show_collections: formData.has('show_collections'),
       show_stats: formData.has('show_stats'),
       allow_friend_requests: formData.has('allow_friend_requests'),
-      show_online_status: formData.has('show_online_status')
+      show_online_status: formData.has('show_online_status'),
+      blog_profile_visibility: formData.get('blog_profile_visibility') || 'public',
+      blog_show_posts: formData.has('blog_show_posts'),
+      blog_show_location: formData.has('blog_show_location'),
+      blog_show_email: formData.has('blog_show_email'),
     };
     
     try {

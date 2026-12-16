@@ -6,6 +6,10 @@
 // Cloudflare Workers types
 interface D1Database {
     prepare(query: string): D1PreparedStatement;
+    blog_profile_visibility: 'public',
+    blog_show_email: false,
+    blog_show_posts: true,
+    blog_show_location: false,
 }
 
 interface D1PreparedStatement {
@@ -53,6 +57,10 @@ export interface PrivacySettings {
     searchable: boolean;
     show_online_status: boolean;
     allow_friend_requests: boolean;
+    blog_profile_visibility: 'public' | 'friends' | 'private';
+    blog_show_email: boolean;
+    blog_show_posts: boolean;
+    blog_show_location: boolean;
 }
 
 export interface FriendshipStatus {
@@ -153,6 +161,10 @@ export async function getPrivacySettings(db: D1Database, userId: string): Promis
             searchable: true,
             show_online_status: true,
             allow_friend_requests: true,
+            blog_profile_visibility: 'public',
+            blog_show_email: false,
+            blog_show_posts: true,
+            blog_show_location: false,
         };
     }
 
@@ -167,6 +179,10 @@ export async function getPrivacySettings(db: D1Database, userId: string): Promis
         searchable: !!privacy.searchable,
         show_online_status: !!privacy.show_online_status,
         allow_friend_requests: !!privacy.allow_friend_requests,
+        blog_profile_visibility: (privacy.blog_profile_visibility as 'public' | 'friends' | 'private') || 'public',
+        blog_show_email: privacy.blog_show_email === null ? false : !!privacy.blog_show_email,
+        blog_show_posts: privacy.blog_show_posts === null ? true : !!privacy.blog_show_posts,
+        blog_show_location: privacy.blog_show_location === null ? false : !!privacy.blog_show_location,
     };
 }
 
@@ -181,7 +197,9 @@ export async function updatePrivacySettings(
     const allowedFields = [
         'default_visibility', 'about_visibility', 'photos_visibility',
         'wall_visibility', 'friends_list_visibility', 'who_can_post_on_wall',
-        'who_can_comment', 'searchable', 'show_online_status', 'allow_friend_requests'
+        'who_can_comment', 'searchable', 'show_online_status', 'allow_friend_requests',
+        'blog_profile_visibility', 'blog_show_email', 'blog_show_posts', 'blog_show_location',
+        'blog_profile_visibility', 'blog_show_email', 'blog_show_posts', 'blog_show_location'
     ];
 
     const setters: string[] = [];
